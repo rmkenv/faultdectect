@@ -17,6 +17,7 @@ from utils.forecast import build_forecast
 from utils.early_warning import compute_fault_probability, get_early_warnings
 from utils.classifier import classify_all_faults
 from utils.savings import build_savings_forecast
+from utils.chat import render_chat_panel
 
 BUILDINGS = {
     "Office B-7":    dict(seed=42,  base_eui=68, fault_mags=[0.22, 0.18, 0.28], fault_starts=[60, 180, 290], fault_lens=[18, 12, 22]),
@@ -87,6 +88,10 @@ def render_sidebar() -> dict:
             "CUSUM accumulates standardized residuals after weather normalization. "
             "Threshold crossing = fault event."
         )
+
+        # Chat assistant — uses pipeline from session_state if already loaded
+        _pipeline = st.session_state.get("pipeline")
+        render_chat_panel(_pipeline)
 
     return dict(
         data_mode=data_mode,
