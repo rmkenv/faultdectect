@@ -66,7 +66,7 @@ with cl:
                       xaxis=dict(showgrid=True, gridcolor="rgba(136,135,128,0.15)"),
                       yaxis=dict(title="CUSUM score (σ)", showgrid=True, gridcolor="rgba(136,135,128,0.15)"),
                       showlegend=False, plot_bgcolor="white", paper_bgcolor="white", font=dict(size=12))
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width='stretch')
 
 with cr:
     st.subheader("EUI vs degree days")
@@ -87,7 +87,7 @@ with cr:
                        yaxis=dict(title="Daily energy (kWh)", showgrid=True, gridcolor="rgba(136,135,128,0.15)"),
                        legend=dict(font=dict(size=11), orientation="h", yanchor="bottom", y=1.02, x=0),
                        plot_bgcolor="white", paper_bgcolor="white", font=dict(size=12))
-    st.plotly_chart(fig2, use_container_width=True)
+    st.plotly_chart(fig2, width='stretch')
 
 # ── Fault table ───────────────────────────────────────────────────────────────
 st.subheader("Detected fault events")
@@ -123,7 +123,7 @@ else:
                 "Medium": "background-color:#FAEEDA;color:#633806",
                 "Low": "background-color:#EAF3DE;color:#3B6D11"}.get(v, "")
 
-    st.dataframe(ft.style.applymap(sev_style, subset=["Severity"]),
-                 use_container_width=True, hide_index=True)
+    st.dataframe(ft.style.map(sev_style, subset=["Severity"]),
+                 width='stretch', hide_index=True)
     st.download_button("Download fault report (CSV)", ft.to_csv(index=False),
                        file_name=f"fault_report_{r['building_label'].replace(' ','_')}.csv", mime="text/csv")

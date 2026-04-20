@@ -93,7 +93,7 @@ fig.update_layout(
     legend=dict(font=dict(size=11), orientation="h", yanchor="bottom", y=1.01, x=0),
     plot_bgcolor="white", paper_bgcolor="white", font=dict(size=12),
 )
-st.plotly_chart(fig, use_container_width=True)
+st.plotly_chart(fig, width='stretch')
 
 # ── CUSUM + probability dual view ─────────────────────────────────────────────
 st.subheader("CUSUM score vs fault probability")
@@ -120,14 +120,14 @@ fig2.update_layout(
     legend=dict(font=dict(size=11), orientation="h", yanchor="bottom", y=1.01, x=0),
     plot_bgcolor="white", paper_bgcolor="white", font=dict(size=12),
 )
-st.plotly_chart(fig2, use_container_width=True)
+st.plotly_chart(fig2, width='stretch')
 
 # ── Early warning events table ────────────────────────────────────────────────
 st.subheader("Early warning events")
 if early_warns.empty:
     st.info("No pre-fault warning periods detected at the current threshold.")
 else:
-    st.dataframe(early_warns, use_container_width=True, hide_index=True)
+    st.dataframe(early_warns, width='stretch', hide_index=True)
 
 st.divider()
 with st.expander("How is fault probability calculated?"):

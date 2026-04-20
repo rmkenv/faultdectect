@@ -81,7 +81,7 @@ fig.add_trace(go.Scatter(
     hovertemplate="<b>%{x|%b %d}</b><br>Forecast: %{y:,.0f} kWh<extra></extra>",
 ))
 
-fig.add_vline(x=str(last_date), line_dash="dash", line_color="#BA7517",
+fig.add_vline(x=pd.Timestamp(last_date).timestamp() * 1000, line_dash="dash", line_color="#BA7517",
               annotation_text="today", annotation_position="top right",
               annotation_font_size=11, annotation_font_color="#BA7517")
 
@@ -93,7 +93,7 @@ fig.update_layout(
     plot_bgcolor="white", paper_bgcolor="white", font=dict(size=12),
     hovermode="x unified",
 )
-st.plotly_chart(fig, use_container_width=True)
+st.plotly_chart(fig, width='stretch')
 
 # ── Seasonality decomposition ─────────────────────────────────────────────────
 st.subheader("Seasonal decomposition")
@@ -115,7 +115,7 @@ with col_l:
         yaxis=dict(showgrid=True, gridcolor="rgba(136,135,128,0.15)"),
         showlegend=False, plot_bgcolor="white", paper_bgcolor="white", font=dict(size=12),
     )
-    st.plotly_chart(fig_trend, use_container_width=True)
+    st.plotly_chart(fig_trend, width='stretch')
 
 with col_r:
     if "yearly" in forecast_df.columns:
@@ -132,7 +132,7 @@ with col_r:
             yaxis=dict(showgrid=True, gridcolor="rgba(136,135,128,0.15)"),
             showlegend=False, plot_bgcolor="white", paper_bgcolor="white", font=dict(size=12),
         )
-        st.plotly_chart(fig_seas, use_container_width=True)
+        st.plotly_chart(fig_seas, width='stretch')
 
 # ── Forecast table ────────────────────────────────────────────────────────────
 with st.expander("View forecast table"):
@@ -142,6 +142,6 @@ with st.expander("View forecast table"):
     for c in ["Forecast (kWh)", "Lower (90%)", "Upper (90%)"]:
         tbl[c] = tbl[c].clip(lower=0).round(0).astype(int)
     tbl["Est. cost"] = (tbl["Forecast (kWh)"] * rate).round(2).map("${:,.2f}".format)
-    st.dataframe(tbl, use_container_width=True, hide_index=True)
+    st.dataframe(tbl, width='stretch', hide_index=True)
     st.download_button("Download forecast CSV", tbl.to_csv(index=False),
                        file_name="energy_forecast.csv", mime="text/csv")

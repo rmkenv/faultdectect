@@ -85,7 +85,7 @@ with col_chart:
         xaxis=dict(showgrid=False),
         plot_bgcolor="white", paper_bgcolor="white", font=dict(size=12), showlegend=False,
     )
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width='stretch')
 
 st.divider()
 
@@ -141,7 +141,7 @@ for idx, (f, cl) in enumerate(zip(faults, classifications)):
             legend=dict(font=dict(size=11), orientation="h", yanchor="bottom", y=1.01, x=0),
             plot_bgcolor="white", paper_bgcolor="white", font=dict(size=12),
         )
-        st.plotly_chart(fig_f, use_container_width=True)
+        st.plotly_chart(fig_f, width='stretch')
 
 st.divider()
 with st.expander("About the classification method"):

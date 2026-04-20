@@ -78,7 +78,7 @@ if not proj.empty:
         hovertemplate="<b>%{x|%b %d}</b><br>If fixed: $%{y:,.1f}k<extra></extra>",
     ))
 
-    fig.add_vline(x=str(last_hist_date), line_dash="dash", line_color="#BA7517",
+    fig.add_vline(x=pd.Timestamp(last_hist_date).timestamp() * 1000, line_dash="dash", line_color="#BA7517",
                   annotation_text="today", annotation_position="top right",
                   annotation_font_size=11, annotation_font_color="#BA7517")
 
@@ -91,7 +91,7 @@ fig.update_layout(
     plot_bgcolor="white", paper_bgcolor="white", font=dict(size=12),
     hovermode="x unified",
 )
-st.plotly_chart(fig, use_container_width=True)
+st.plotly_chart(fig, width='stretch')
 
 # ── Daily waste run rate ───────────────────────────────────────────────────────
 st.subheader("Daily waste over time")
@@ -119,7 +119,7 @@ fig2.update_layout(
     showlegend=False, plot_bgcolor="white", paper_bgcolor="white", font=dict(size=12),
     bargap=0.1,
 )
-st.plotly_chart(fig2, use_container_width=True)
+st.plotly_chart(fig2, width='stretch')
 
 # ── Payback table ─────────────────────────────────────────────────────────────
 st.subheader("Remediation payback analysis")
@@ -148,9 +148,9 @@ def style_payback(val):
         return ""
 
 styled = payback_df.style\
-    .applymap(style_roi,     subset=["1-yr ROI"])\
-    .applymap(style_payback, subset=["Simple payback"])
-st.dataframe(styled, use_container_width=True, hide_index=True)
+    .map(style_roi,     subset=["1-yr ROI"])\
+    .map(style_payback, subset=["Simple payback"])
+st.dataframe(styled, width='stretch', hide_index=True)
 
 st.caption(
     "Payback calculated as: remediation cost ÷ projected annual waste savings. "
